@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # Image pins in the compose files of the stacks that run in production.
+  # One entry per directory; Dependabot does not recurse.
+  - package-ecosystem: docker-compose
+    directories:
+      - /ghost
+      - /healthloom
+      - /lumivault
+      - /ownpost
+      - /gh-runner-coordinator
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      # The same tunnel image is pinned in every stack; bump them together.
+      cloudflared:
+        patterns:
+          - "cloudflare/cloudflared"
+      nginx:
+        patterns:
+          - "nginx"
+    labels:
+      - dependencies
