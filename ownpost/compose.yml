@@ -1,7 +1,7 @@
 name: ownpost
 services:
   web:
-    image: nginx:1.30.7-alpine
+    image: nginx:1.31.0-alpine
     container_name: ownpost-web
     security_opt:
       - no-new-privileges:true
