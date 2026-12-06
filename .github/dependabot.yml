@@ -21,5 +21,13 @@ updates:
       nginx:
         patterns:
           - "nginx"
+    ignore:
+      # Ghost supports MySQL 8 only (docs.ghost.org/faq/supported-databases),
+      # and ghost-db passes --mysql-native-password=ON, which newer series
+      # (9.x, the 26.x innovation line) may not accept. Stay on 8.x; moving
+      # off it should be a deliberate, tested decision.
+      - dependency-name: mysql
+        versions:
+          - ">=9"
     labels:
       - dependencies
