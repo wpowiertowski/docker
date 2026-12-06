@@ -91,7 +91,7 @@ services:
 
   ghost-posse:
     container_name: ghost-posse
-    image: wpowiertowski/posse:latest
+    image: wpowiertowski/posse:latest@sha256:32bcbc02ddc6845d14acae3fb8b945d5973eec017aa25419f23358fdaf388682
     restart: always
     command: poetry run posse
     security_opt:
