@@ -5,7 +5,7 @@ Run from cron. Sends a Pushover notification when:
   - /var/run/reboot-required has been set for longer than the auto-reboot window,
   - apt-daily or apt-daily-upgrade failed, or unattended-upgrades has not run for days,
   - a package from the automatic origins has been pending for more than 48h.
-Packages updated by hand on purpose (Docker engine, Tailscale) only produce one
+Packages updated by hand on purpose (Docker engine) only produce one
 low-priority reminder per distinct set of versions. A condition re-alerts at most
 once per COOLDOWN_S and again right away if it clears and comes back.
 PATCH_MONITOR_DRY_RUN=1 prints the findings without notifying or saving state;
@@ -35,7 +35,7 @@ STALE_S = 72 * 3600
 PENDING_S = 48 * 3600
 COOLDOWN_S = 24 * 3600
 # Updated by hand on purpose (their apt repos are not in the automatic origins).
-MANUAL_PREFIXES = ("docker-", "containerd", "tailscale")
+MANUAL_PREFIXES = ("docker-", "containerd")
 
 DRY_RUN = bool(os.environ.get("PATCH_MONITOR_DRY_RUN"))
 
