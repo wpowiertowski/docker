@@ -5,6 +5,7 @@ services:
     container_name: ghost-server
     image: ghost:6.80
     restart: always
+    mem_limit: 1g
     depends_on:
       - ghost-db
       - ghost-tunnel
@@ -40,6 +41,7 @@ services:
     container_name: ghost-db
     image: mysql:8.4.13.1@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
     restart: always
+    mem_limit: 1g
     command: --mysql-native-password=ON
     security_opt:
       - no-new-privileges:true
@@ -56,6 +58,7 @@ services:
     container_name: ghost-tunnel
     image: cloudflare/cloudflared:2026.12.0
     restart: always
+    mem_limit: 128m
     command: tunnel --no-autoupdate run
     security_opt:
       - no-new-privileges:true
@@ -73,6 +76,7 @@ services:
     container_name: ghost-traffic-analytics
     image: ghost/traffic-analytics:1.0.587@sha256:634155a9f956e3c4af14cf3429d8a00679212723c81764c6e4126fd0a40bd19e
     restart: always
+    mem_limit: 512m
     security_opt:
       - no-new-privileges:true
     expose:
@@ -122,6 +126,7 @@ services:
     container_name: ghost-backup
     image: offen/docker-volume-backup:v2
     restart: always
+    mem_limit: 1536m
     security_opt:
       - no-new-privileges:true
     environment:
