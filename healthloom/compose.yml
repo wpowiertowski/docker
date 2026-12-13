@@ -8,6 +8,7 @@ services:
     volumes:
       - ./site:/usr/share/nginx/html:ro
     restart: unless-stopped
+    mem_limit: 64m
     networks:
       - healthloom
 
@@ -20,6 +21,7 @@ services:
     depends_on:
       - web
     restart: unless-stopped
+    mem_limit: 128m
     environment:
       - TUNNEL_TOKEN=${TUNNEL_TOKEN}
     networks:
