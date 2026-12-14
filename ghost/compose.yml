@@ -74,7 +74,7 @@ services:
   # ---------------------------------------------------------------------------
   ghost-traffic-analytics:
     container_name: ghost-traffic-analytics
-    image: ghost/traffic-analytics:1.0.587@sha256:634155a9f956e3c4af14cf3429d8a00679212723c81764c6e4126fd0a40bd19e
+    image: ghost/traffic-analytics:1.0.604@sha256:42f3e12ce2139fc75ee0ea5ceb4c2538a2dbf4a953087237668183c3bd276392
     restart: always
     mem_limit: 512m
     security_opt:
