@@ -124,7 +124,7 @@
     <a class="brand" href="/"><img src="/icon.png" class="mark" width="28" height="28" alt="" /> healthloom</a>
 
     <h1>Privacy Policy</h1>
-    <p class="effective">Effective: December 12, 2026</p>
+    <p class="effective">Effective: December 15, 2026</p>
 
     <p>
       HealthLoom brings the health and fitness data your Fitbit or Pixel Watch records in Google Health into Apple
@@ -156,9 +156,12 @@
       your Google account and never sends Apple Health data to Google. You can use HealthLoom without connecting Google.
     </p>
     <p>
-      HealthLoom’s use and transfer of information received from Google APIs adheres to the
-      <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>,
-      including the Limited Use requirements. Data received from Google is used only to provide HealthLoom’s features
+      HealthLoom’s use of information received from the Google Health API adheres to the
+      <a href="https://developers.google.com/health/policies/health-api-developer-user-data-policy" target="_blank" rel="noopener">Google Health API Developer and User Data Policy</a>,
+      including the Limited Use requirements. These requirements also cover anything HealthLoom derives from that data,
+      including what it writes to Apple Health and what the AI coach reads back. It also adheres to the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>.
+      Data received from Google is used only to provide HealthLoom’s features
       to you, is never used for advertising, is never sold, and is never transferred to anyone except as described in
       this policy (for example, to Anthropic only if you turn on Claude with your own key).
     </p>
@@ -173,9 +176,8 @@
 
     <h2 id="device">On your device</h2>
     <p>
-      HealthLoom keeps some data in its own on-device storage: data types Apple Health has no place for (such as ECG and
-      irregular rhythm readings), sync history, your coach conversations, and your settings. ECG and irregular-rhythm
-      data are never sent to any AI.
+      HealthLoom keeps some data in its own on-device storage: data types Apple Health has no place for (such as active
+      minutes), sync history, your coach conversations, and your settings.
     </p>
 
     <h2 id="icloud">iCloud</h2>
@@ -185,6 +187,11 @@
       conversations are stored in iCloud. Apple handles iCloud data under Apple’s privacy policy; we can’t access it.
     </p>
 
+    <!--
+      Every cloud AI provider the app can send data to must be named in this section before the app build that offers
+      it ships. Google requires the policy to name each party, and the app's own disclosure only says "a cloud AI
+      provider".
+    -->
     <h2 id="coach">The AI coach (optional)</h2>
     <p>
       The AI coach is an optional extra built on the data in HealthLoom. By default it runs on your iPhone using Apple
@@ -195,15 +202,15 @@
       entering your own Anthropic API key. Before anything is sent, HealthLoom asks for your consent and names the data
       involved. When Claude is selected, your messages, the profile
       details you’ve entered, and the Apple Health data the coach looks up to answer you (such as sleep, steps, heart
-      rate, heart rate variability and workouts) are sent to Anthropic to generate replies, using your key. Anthropic
-      processes this data under its own terms and privacy policy. You can switch back to the on-device coach or remove
+      rate, heart rate variability and workouts) are sent to Anthropic to generate replies, using your key. A cloud AI
+      provider receives this data only to answer your questions. Anthropic processes this data under its own terms and privacy policy. You can switch back to the on-device coach or remove
       your key at any time.
     </p>
 
     <h2 id="purchases">Purchases</h2>
     <p>Optional tips are processed by Apple through the App Store. We don’t receive your payment details.</p>
 
-    <h2 id="deleting">Deleting your data</h2>
+    <h2 id="deleting-your-data">Deleting your data</h2>
     <p>
       Settings &gt; Disconnect &amp; wipe removes HealthLoom’s data from your iPhone, the data HealthLoom wrote to Apple
       Health, HealthLoom’s iCloud data, your Google sign-in and any API keys. Deleting the app removes its on-device
@@ -243,7 +250,7 @@
     </p>
 
     <footer>
-      <a href="/">healthloom</a><span class="sep">·</span>Privacy Policy<span class="sep">·</span>Effective December 12, 2026
+      <a href="/">healthloom</a><span class="sep">·</span>Privacy Policy<span class="sep">·</span>Effective December 15, 2026
     </footer>
   </main>
 </body>
