@@ -121,10 +121,10 @@
 </head>
 <body>
   <main>
-    <a class="brand" href="/"><img src="/icon.png" class="mark" width="28" height="28" alt="" /> healthloom</a>
+    <a class="brand" href="/"><img src="/icon.png" class="mark" width="28" height="28" alt="" /> HealthLoom</a>
 
     <h1>Privacy Policy</h1>
-    <p class="effective">Effective: December 15, 2026</p>
+    <p class="effective">Effective: December 17, 2026</p>
 
     <p>
       HealthLoom brings the health and fitness data your Fitbit or Pixel Watch records in Google Health into Apple
@@ -141,6 +141,11 @@
       <ul>
         <li>HealthLoom has no accounts and no servers of its own. We don’t collect, see, sell or share your data.</li>
         <li>No analytics, advertising or tracking of any kind.</li>
+        <li>
+          HealthLoom stores your data only on your devices, and your settings in your own iCloud account. On your
+          iPhone it’s protected by the iOS Keychain and Data Protection.
+          <a href="#security">How it’s protected</a> · <a href="#retention">How long it’s kept</a>
+        </li>
         <li>
           Your data moves only between services you connect: Google, Apple Health, your iCloud account, and — only if
           you turn on the optional cloud AI with your own key — Anthropic’s Claude.
@@ -180,6 +185,27 @@
       minutes), sync history, your coach conversations, and your settings.
     </p>
 
+    <h2 id="security">How your data is protected</h2>
+    <ul>
+      <li>
+        HealthLoom has no servers. Health data travels only from Google to your iPhone over HTTPS (TLS), and, if you
+        turn on Claude, from your iPhone to Anthropic over HTTPS. Settings sync through your own iCloud account (see
+        <a href="#icloud">iCloud</a>).
+      </li>
+      <li>
+        Sign-in uses Google OAuth with PKCE, in a private browser session, and asks only for read-only access.
+      </li>
+      <li>
+        Your Google sign-in token and any AI provider key are stored in the iOS Keychain, on this iPhone only. They are
+        never synced to iCloud Keychain and can’t be read until the iPhone has been unlocked after starting up.
+      </li>
+      <li>
+        HealthLoom’s own storage on your iPhone is encrypted at rest by iOS Data Protection, tied to your device
+        passcode.
+      </li>
+      <li>The app contains no analytics, advertising or tracking code. Its source code is public on GitHub.</li>
+    </ul>
+
     <h2 id="icloud">iCloud</h2>
     <p>
       If you’re signed in to iCloud, HealthLoom syncs your app settings (such as which data types to sync, units and
@@ -210,12 +236,34 @@
     <h2 id="purchases">Purchases</h2>
     <p>Optional tips are processed by Apple through the App Store. We don’t receive your payment details.</p>
 
+    <h2 id="retention">How long data is kept</h2>
+    <p>HealthLoom keeps your data only on your own devices, and your settings in your own iCloud account.</p>
+    <ul>
+      <li>
+        Data from Google stays on your iPhone, in Apple Health and in HealthLoom’s own storage, until you remove it:
+        with Settings &gt; Disconnect &amp; wipe, by deleting the app, or in the Health app.
+      </li>
+      <li>
+        Your Google sign-in is kept until you disconnect or wipe. Revoking HealthLoom’s access in your Google account
+        stops all further downloads.
+      </li>
+      <li>
+        Sync history (counts, data types and times only) and coach conversations stay on your iPhone until you wipe
+        them or delete the app.
+      </li>
+      <li>
+        Data sent to Claude, if you turn it on, is kept by Anthropic under the terms that apply to your own API key.
+      </li>
+    </ul>
+
     <h2 id="deleting-your-data">Deleting your data</h2>
     <p>
-      Settings &gt; Disconnect &amp; wipe removes HealthLoom’s data from your iPhone, the data HealthLoom wrote to Apple
-      Health, HealthLoom’s iCloud data, your Google sign-in and any API keys. Deleting the app removes its on-device
-      data. You can also revoke HealthLoom’s access in your Google account settings and in iOS Settings &gt; Privacy
-      &amp; Security &gt; Health.
+      Settings &gt; Disconnect &amp; wipe first revokes HealthLoom’s access to your Google account, then removes
+      HealthLoom’s data from your iPhone, the data HealthLoom wrote to Apple Health, HealthLoom’s iCloud data, your
+      Google sign-in and any API keys. Deleting the app removes its on-device data. You can also revoke HealthLoom’s
+      access at any time on your Google Account’s
+      <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Third-party apps &amp; services</a>
+      page, and in iOS Settings &gt; Privacy &amp; Security &gt; Health.
     </p>
 
     <h2 id="children">Children</h2>
@@ -250,7 +298,7 @@
     </p>
 
     <footer>
-      <a href="/">healthloom</a><span class="sep">·</span>Privacy Policy<span class="sep">·</span>Effective December 15, 2026
+      <a href="/">HealthLoom</a><span class="sep">·</span>Privacy Policy<span class="sep">·</span>Effective December 17, 2026
     </footer>
   </main>
 </body>

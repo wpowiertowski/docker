@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>HealthLoom — Your Fitbit data, in Apple Health</title>
-  <meta name="description" content="HealthLoom weaves your Fitbit and Pixel Watch data from Google Health together with Apple Watch data into one consistent view in Apple Health. Native iOS, coming soon." />
+  <meta name="description" content="HealthLoom reads your Fitbit and Pixel Watch data from Google Health, with your permission, and brings it into Apple Health on your iPhone, alongside your Apple Watch data. No accounts, no servers." />
   <meta name="theme-color" content="#F2F0EF" />
   <meta property="og:title" content="HealthLoom — Your Fitbit data, in Apple Health" />
   <meta property="og:description" content="HealthLoom weaves your Fitbit and Pixel Watch data from Google Health together with Apple Watch data into one consistent view in Apple Health. Native iOS, coming soon." />
@@ -71,28 +71,8 @@
     }
     .brand .dot { width: 7px; height: 7px; background: var(--accent); }
 
-    /* status pill */
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 34px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--accentTint);
-      color: var(--accentDeep);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .status .live {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--accent);
-    }
-
     h1 {
-      margin: 22px 0 0;
+      margin: 34px 0 0;
       font-size: clamp(2.1rem, 6.5vw, 3.2rem);
       font-weight: 300;
       line-height: 1.04;
@@ -109,6 +89,13 @@
       color: var(--secondary);
     }
     .lede b { color: var(--ink); font-weight: 500; }
+
+    .google-data { margin: 30px auto 0; max-width: 30em; text-align: left; }
+    .google-data h2 { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--secondary); margin: 0 0 10px; text-align: center; }
+    .google-data ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; color: var(--secondary); font-size: 15px; line-height: 1.5; }
+    .google-data b { color: var(--ink); font-weight: 500; }
+    .google-data__more { margin: 12px 0 0; text-align: center; font-size: 13px; }
+    .google-data__more a { color: var(--ink); text-underline-offset: 3px; }
 
     hr.rule {
       width: 40px; height: 1px; border: 0;
@@ -167,9 +154,7 @@
   <main>
     <img src="/icon.png" class="logo" width="112" height="112" alt="HealthLoom" />
 
-    <div class="brand"><span class="dot" aria-hidden="true"></span> healthloom</div>
-
-    <div class="status"><span class="live" aria-hidden="true"></span> In development</div>
+    <div class="brand"><span class="dot" aria-hidden="true"></span> HealthLoom</div>
 
     <h1>Your Fitbit data, in Apple&nbsp;Health.</h1>
 
@@ -178,6 +163,16 @@
       with your <b>Apple&nbsp;Watch</b> data and pushes one consistent view straight into <b>Apple&nbsp;Health</b>.
       An optional <b>AI coach</b> is built on top.
     </p>
+
+    <section class="google-data" aria-labelledby="google-data-title">
+      <h2 id="google-data-title">How HealthLoom uses your Google data</h2>
+      <ul>
+        <li>With your permission, HealthLoom <b>reads</b> the Google Health data you choose (activity, heart and body measurements, sleep and nutrition). It never writes to your Google account.</li>
+        <li>It writes that data into <b>Apple&nbsp;Health</b> on your iPhone and shows daily summaries, trends and workouts in the app.</li>
+        <li>No accounts and no servers: data goes straight from Google to your iPhone. Nothing is sold or used for advertising.</li>
+      </ul>
+      <p class="google-data__more"><a href="/privacy/#google">Details in the Privacy Policy</a></p>
+    </section>
 
     <hr class="rule" />
 
@@ -188,7 +183,7 @@
       </a>
     </div>
 
-    <div class="meta">iPhone<span class="sep">·</span>iOS&nbsp;27<span class="sep">·</span>Coming to the App&nbsp;Store<span class="sep">·</span><a href="/privacy/">Privacy</a></div>
+    <div class="meta">iPhone<span class="sep">·</span>iOS&nbsp;27<span class="sep">·</span><a href="/privacy/">Privacy Policy</a></div>
   </main>
 </body>
 </html>
