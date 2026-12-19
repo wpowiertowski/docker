@@ -46,7 +46,7 @@ services:
     mem_limit: 512m
 
   cloudflared:
-    image: cloudflare/cloudflared:2026.12.0
+    image: cloudflare/cloudflared:2026.12.1
     container_name: forgejo-cloudflared
     command: tunnel --no-autoupdate run
     security_opt:
