@@ -30,5 +30,11 @@ updates:
       - dependency-name: mysql
         versions:
           - ">=9"
+      # Forgejo: stay on the 15.x LTS line (supported until July 2027). A major
+      # upgrade runs one-way database migrations; do it deliberately, with a
+      # backup, before 15.x reaches end of life. Patch releases still come through.
+      - dependency-name: forgejo/forgejo
+        versions:
+          - ">=16"
     labels:
       - dependencies
