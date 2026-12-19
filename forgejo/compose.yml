@@ -9,7 +9,7 @@ name: forgejo
 # forgejo/.env (not in git) must set FORGEJO_SECRET_KEY and TUNNEL_TOKEN.
 services:
   forgejo:
-    image: codeberg.org/forgejo/forgejo:15.0.14-rootless
+    image: codeberg.org/forgejo/forgejo:17.0.4-rootless
     container_name: forgejo
     security_opt:
       - no-new-privileges:true
