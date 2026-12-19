@@ -124,7 +124,7 @@
     <a class="brand" href="/"><img src="/icon.png" class="mark" width="28" height="28" alt="" /> HealthLoom</a>
 
     <h1>Privacy Policy</h1>
-    <p class="effective">Effective: December 17, 2026</p>
+    <p class="effective">Effective: December 18, 2026</p>
 
     <p>
       HealthLoom brings the health and fitness data your Fitbit or Pixel Watch records in Google Health into Apple
@@ -148,7 +148,8 @@
         </li>
         <li>
           Your data moves only between services you connect: Google, Apple Health, your iCloud account, and — only if
-          you turn on the optional cloud AI with your own key — Anthropic’s Claude.
+          you turn on an optional cloud AI and agree to it — Apple’s Private Cloud Compute, or Anthropic’s Claude with
+          your own key.
         </li>
       </ul>
     </section>
@@ -168,7 +169,8 @@
       <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>.
       Data received from Google is used only to provide HealthLoom’s features
       to you, is never used for advertising, is never sold, and is never transferred to anyone except as described in
-      this policy (for example, to Anthropic only if you turn on Claude with your own key).
+      this policy (for example, to Apple’s Private Cloud Compute or to Anthropic, only if you turn on that cloud AI
+      and agree to it).
     </p>
 
     <h2 id="apple-health">Apple Health</h2>
@@ -189,7 +191,8 @@
     <ul>
       <li>
         HealthLoom has no servers. Health data travels only from Google to your iPhone over HTTPS (TLS), and, if you
-        turn on Claude, from your iPhone to Anthropic over HTTPS. Settings sync through your own iCloud account (see
+        turn on a cloud AI, from your iPhone to Apple’s Private Cloud Compute or to Anthropic over encrypted
+        connections. Settings sync through your own iCloud account (see
         <a href="#icloud">iCloud</a>).
       </li>
       <li>
@@ -224,12 +227,22 @@
       Intelligence; nothing leaves your device.
     </p>
     <p>
-      Off-device AI is used only if you turn it on and agree to it. You can choose to use Anthropic’s Claude instead by
-      entering your own Anthropic API key. Before anything is sent, HealthLoom asks for your consent and names the data
-      involved. When Claude is selected, your messages, the profile
-      details you’ve entered, and the Apple Health data the coach looks up to answer you (such as sleep, steps, heart
-      rate, heart rate variability and workouts) are sent to Anthropic to generate replies, using your key. A cloud AI
-      provider receives this data only to answer your questions. Anthropic processes this data under its own terms and privacy policy. You can switch back to the on-device coach or remove
+      Off-device AI is used only if you turn it on and agree to it. Before anything is sent, HealthLoom asks for your
+      consent, names where the data goes, and lists the data involved. When a cloud AI is selected, your messages, the
+      profile details you’ve entered, and the Apple Health data the coach looks up to answer you (such as sleep, steps,
+      heart rate, heart rate variability and workouts) are sent to that provider only to answer your questions. You can
+      switch back to the on-device coach or withdraw your consent at any time; turns already sent can’t be recalled.
+    </p>
+    <p>
+      <strong>Apple Private Cloud Compute.</strong> You can choose Apple’s larger model, run by Apple on its Private
+      Cloud Compute servers. It needs no key; Apple sets a daily usage limit tied to your Apple Account. Apple does not
+      store your requests and does not use them for training. If you also turn on “Generate via Apple cloud” for
+      morning insights, the same kind of health summary is sent to Private Cloud Compute at most once a day to write
+      that day’s insight. Apple processes this data under Apple’s privacy policy.
+    </p>
+    <p>
+      <strong>Anthropic’s Claude.</strong> You can choose Anthropic’s Claude by entering your own Anthropic API key.
+      Anthropic processes this data under its own terms and privacy policy, which apply to your key. You can remove
       your key at any time.
     </p>
 
@@ -250,6 +263,10 @@
       <li>
         Sync history (counts, data types and times only) and coach conversations stay on your iPhone until you wipe
         them or delete the app.
+      </li>
+      <li>
+        Data sent to Apple’s Private Cloud Compute, if you turn it on, is used only to answer the request and is not
+        stored by Apple.
       </li>
       <li>
         Data sent to Claude, if you turn it on, is kept by Anthropic under the terms that apply to your own API key.
@@ -298,7 +315,7 @@
     </p>
 
     <footer>
-      <a href="/">HealthLoom</a><span class="sep">·</span>Privacy Policy<span class="sep">·</span>Effective December 17, 2026
+      <a href="/">HealthLoom</a><span class="sep">·</span>Privacy Policy<span class="sep">·</span>Effective December 18, 2026
     </footer>
   </main>
 </body>
