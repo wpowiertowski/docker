@@ -9,6 +9,12 @@ that bind-mount a changed file, since compose does not notice those edits.
 A failed stack is retried on the next run. Sends a Pushover message on
 success and on failure. DEPLOY_DRY_RUN=1 prints the commands instead of
 running them (the fetch and merge still happen).
+
+It also fast-forwards the separate git checkouts in CHECKOUTS (repos a stack
+bind-mounts but this repo ignores, such as the Ghost theme) to their upstream
+branch, and restarts the services that mount a changed file. A checkout
+change alone pulls no images and recreates nothing. Checkout errors are
+alerted once each, until they clear.
 """
 import fcntl
 import json
@@ -22,9 +28,12 @@ from datetime import datetime
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE_DIR = os.path.expanduser("~/.local/state/deploy-sync")
 PENDING = os.path.join(STATE_DIR, "pending.json")
+CHECKOUT_ERRORS = os.path.join(STATE_DIR, "checkouts.json")
 ENV_FILE = os.path.expanduser("~/.config/vuln-monitor/pushover.env")
 
 STACKS = os.environ.get("DEPLOY_STACKS", "ghost healthloom lumivault ownpost").split()
+# Separate clones, relative to REPO, that a stack bind-mounts.
+CHECKOUTS = {"ghost": ["ghost/theme"]}
 COMPOSE_FILES = ("compose.yml", "docker-compose.yml")
 DRY_RUN = bool(os.environ.get("DEPLOY_DRY_RUN"))
 
@@ -93,11 +102,62 @@ def bind_mounted(services, changed_abs):
     return hits
 
 
+def in_checkout(path):
+    return any(path.startswith(c.rstrip("/") + "/") for cs in CHECKOUTS.values() for c in cs)
+
+
+def update_checkouts():
+    """Fast-forward each checkout to its upstream.
+
+    Returns ({stack: changed paths}, {checkout: error}, {checkout: new short sha}).
+    """
+    changed, errors, heads = {}, {}, {}
+    for stack, checkouts in CHECKOUTS.items():
+        if stack not in STACKS:
+            continue
+        for rel in checkouts:
+            cwd = os.path.join(REPO, rel)
+            try:
+                if not os.path.isdir(os.path.join(cwd, ".git")):
+                    raise RuntimeError(f"{rel} is not a git checkout; clone it before deploying {stack}")
+                run(["git", "fetch", "-q", "origin"], cwd, mutating=False)
+                old = run(["git", "rev-parse", "HEAD"], cwd, mutating=False)
+                new = run(["git", "rev-parse", "@{upstream}"], cwd, mutating=False)
+                if old == new:
+                    continue
+                files = run(["git", "diff", "--name-only", old, new], cwd, mutating=False).splitlines()
+                run(["git", "merge", "--ff-only", "-q", new], cwd)
+                log(f"{rel}: {old[:7]} -> {new[:7]}")
+                changed.setdefault(stack, set()).update(f"{rel}/{f}" for f in files)
+                heads[rel] = new[:7]
+            except Exception as e:
+                errors[rel] = str(e)
+                log(f"{rel}: FAILED {e}")
+    return changed, errors, heads
+
+
+def report_checkout_errors(errors):
+    """Alert on new or changed checkout errors only, and forget the ones that cleared."""
+    old = json.load(open(CHECKOUT_ERRORS)) if os.path.exists(CHECKOUT_ERRORS) else {}
+    fresh = {k: v for k, v in errors.items() if old.get(k) != v}
+    if not DRY_RUN:
+        with open(CHECKOUT_ERRORS, "w") as f:
+            json.dump(errors, f)
+    if fresh:
+        notify("Checkout update FAILED", "\n".join(f"{k}: {v}" for k, v in fresh.items()), priority=1)
+
+
 def deploy(stack, changed):
     cf = compose_file(stack)
     cwd = os.path.join(REPO, stack)
     before, services = service_ids(stack, cf)
     changed_abs = [os.path.join(REPO, p) for p in changed]
+    if all(in_checkout(p) for p in changed):
+        # Only a mounted checkout changed: restart its readers, leave images and containers alone.
+        restart = sorted(s for s in bind_mounted(services, changed_abs) if before.get(s))
+        if restart:
+            run(["docker", "compose", "-f", cf, "restart", *restart], cwd)
+        return [f"{s} (restarted)" for s in restart]
     run(["docker", "compose", "-f", cf, "pull", "--ignore-buildable"], cwd)
     run(["docker", "compose", "-f", cf, "up", "-d", "--build"], cwd)
     after, _ = service_ids(stack, cf)
@@ -131,6 +191,10 @@ def main():
             stack = p.split("/", 1)[0]
             if stack in STACKS:
                 work.setdefault(stack, set()).add(p)
+    co_changed, co_errors, co_heads = update_checkouts()
+    for stack, files in co_changed.items():
+        work.setdefault(stack, set()).update(files)
+    report_checkout_errors(co_errors)
     if not work:
         return
 
@@ -152,6 +216,7 @@ def main():
     short = run(["git", "rev-parse", "--short", "HEAD"], mutating=False)
     if done:
         lines = [f"{s}: {', '.join(v) or 'no container changes'}" for s, v in done.items()]
+        lines += [f"{rel} at {sha}" for rel, sha in co_heads.items()]
         notify(f"Deployed {short}", "\n".join(lines), priority=-1)
     fresh = [s for s in failed if pending.get(s, {}).get("error") != errors[s]]
     if fresh:
