@@ -1,0 +1,59 @@
+name: forgejo
+# Private, read-only mirrors of the wpowiertowski/* GitHub repos. mirror-sync.py
+# (hourly cron) creates the mirrors; Forgejo fetches each one every hour.
+#
+# Web UI: https://git.powiertowski.me through this stack's Cloudflare Tunnel,
+# behind a Cloudflare Access policy. Git over SSH and the API listen only on
+# the VPS's loopback; reach SSH with ProxyJump through the VPS.
+#
+# forgejo/.env (not in git) must set FORGEJO_SECRET_KEY and TUNNEL_TOKEN.
+services:
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:15.0.14-rootless
+    container_name: forgejo
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      # ghost-backup stops this container while it copies ./data, so the SQLite file is consistent.
+      - "ghost-backup=stop"
+    environment:
+      FORGEJO__security__INSTALL_LOCK: "true"
+      FORGEJO__security__SECRET_KEY: ${FORGEJO_SECRET_KEY:?set FORGEJO_SECRET_KEY in forgejo/.env}
+      FORGEJO__server__ROOT_URL: https://git.powiertowski.me/
+      FORGEJO__server__HTTP_PORT: "3000"
+      FORGEJO__server__SSH_DOMAIN: git.powiertowski.me
+      FORGEJO__server__SSH_PORT: "2222"
+      FORGEJO__server__SSH_LISTEN_PORT: "2222"
+      FORGEJO__server__LFS_START_SERVER: "false"
+      FORGEJO__server__OFFLINE_MODE: "true"
+      FORGEJO__service__DISABLE_REGISTRATION: "true"
+      FORGEJO__service__REQUIRE_SIGNIN_VIEW: "true"
+      FORGEJO__openid__ENABLE_OPENID_SIGNIN: "false"
+      FORGEJO__openid__ENABLE_OPENID_SIGNUP: "false"
+      FORGEJO__repository__FORCE_PRIVATE: "true"
+      FORGEJO__mirror__DEFAULT_INTERVAL: 1h
+      FORGEJO__migrations__ALLOWED_DOMAINS: github.com
+      FORGEJO__actions__ENABLED: "false"
+      FORGEJO__cron_0X2E_update_checker__ENABLED: "false"
+    volumes:
+      # Repos, the SQLite database and app.ini. The image runs as uid 1000: create
+      # the folder as that user before the first deploy, or Docker makes it root-owned.
+      - ./data:/var/lib/gitea
+    ports:
+      - "127.0.0.1:2222:2222"
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+    mem_limit: 512m
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0
+    container_name: forgejo-cloudflared
+    command: tunnel --no-autoupdate run
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - forgejo
+    restart: unless-stopped
+    mem_limit: 128m
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN:?set TUNNEL_TOKEN in forgejo/.env}

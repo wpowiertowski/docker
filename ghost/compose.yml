@@ -146,6 +146,8 @@ services:
     volumes:
       - ghost-content:/backup/ghost-content:ro
       - ghost-db:/backup/ghost-db:ro
+      # The Forgejo mirrors (forgejo/compose.yml); forgejo is labelled to stop while this is copied.
+      - ../forgejo/data:/backup/forgejo-data:ro
       - ./backups:/archive
       - /var/run/docker.sock:/var/run/docker.sock:ro
     secrets:

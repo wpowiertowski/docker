@@ -4,6 +4,7 @@ updates:
   # One entry per directory; Dependabot does not recurse.
   - package-ecosystem: docker-compose
     directories:
+      - /forgejo
       - /ghost
       - /healthloom
       - /lumivault

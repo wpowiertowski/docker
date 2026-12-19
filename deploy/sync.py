@@ -31,7 +31,7 @@ PENDING = os.path.join(STATE_DIR, "pending.json")
 CHECKOUT_ERRORS = os.path.join(STATE_DIR, "checkouts.json")
 ENV_FILE = os.path.expanduser("~/.config/vuln-monitor/pushover.env")
 
-STACKS = os.environ.get("DEPLOY_STACKS", "ghost healthloom lumivault ownpost").split()
+STACKS = os.environ.get("DEPLOY_STACKS", "forgejo ghost healthloom lumivault ownpost").split()
 # Separate clones, relative to REPO, that a stack bind-mounts.
 CHECKOUTS = {"ghost": ["ghost/theme"]}
 COMPOSE_FILES = ("compose.yml", "docker-compose.yml")
