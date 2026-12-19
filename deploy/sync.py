@@ -15,6 +15,10 @@ bind-mounts but this repo ignores, such as the Ghost theme) to their upstream
 branch, and restarts the services that mount a changed file. A checkout
 change alone pulls no images and recreates nothing. Checkout errors are
 alerted once each, until they clear.
+
+When a merge changes this script, it restarts itself on the merged version
+before deploying anything, so new code (such as a stack added to STACKS in
+the same merge) applies to that merge too.
 """
 import fcntl
 import json
@@ -26,6 +30,7 @@ import urllib.request
 from datetime import datetime
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SELF = os.path.relpath(os.path.abspath(__file__), REPO)  # deploy/sync.py
 STATE_DIR = os.path.expanduser("~/.local/state/deploy-sync")
 PENDING = os.path.join(STATE_DIR, "pending.json")
 CHECKOUT_ERRORS = os.path.join(STATE_DIR, "checkouts.json")
@@ -169,24 +174,45 @@ def deploy(stack, changed):
     return recreated + [f"{s} (restarted)" for s in restart]
 
 
+def restart(lock, old):
+    """Run the merged version of this script in place of this one, starting from commit `old`.
+
+    The new process inherits the lock, so no other run can slip in between.
+    """
+    os.set_inheritable(lock.fileno(), True)
+    env = dict(os.environ, DEPLOY_SYNC_FROM=old, DEPLOY_SYNC_LOCK_FD=str(lock.fileno()))
+    os.execve(sys.executable, [sys.executable, os.path.join(REPO, SELF)], env)
+
+
 def main():
     os.makedirs(STATE_DIR, exist_ok=True)
-    lock = open(os.path.join(STATE_DIR, "lock"), "w")
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
-        return
+    # Set only when an earlier run of this script restarted itself after updating it.
+    restarted_from = os.environ.pop("DEPLOY_SYNC_FROM", None)
+    lock_fd = os.environ.pop("DEPLOY_SYNC_LOCK_FD", None)
+    if lock_fd is not None:
+        lock = os.fdopen(int(lock_fd), "w")  # still locked: flock locks survive exec
+    else:
+        lock = open(os.path.join(STATE_DIR, "lock"), "w")
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
 
     pending = json.load(open(PENDING)) if os.path.exists(PENDING) else {}
     work = {s: set(c["files"]) for s, c in pending.items()}
 
     run(["git", "fetch", "-q", "origin", "main"], mutating=False)
-    old = run(["git", "rev-parse", "HEAD"], mutating=False)
+    old = restarted_from or run(["git", "rev-parse", "HEAD"], mutating=False)
     new = run(["git", "rev-parse", "origin/main"], mutating=False)
     if old != new:
         files = run(["git", "diff", "--name-only", old, new], mutating=False).splitlines()
         run(["git", "merge", "--ff-only", "-q", new])
         log(f"{old[:7]} -> {new[:7]}")
+        if SELF in files and not restarted_from and not DRY_RUN:
+            # This process still runs the old code, whose STACKS and logic may be out of date
+            # (a stack added in this merge would be skipped for good). Let the new code decide.
+            log(f"{SELF} changed: restarting with the new version")
+            restart(lock, old)
         for p in files:
             stack = p.split("/", 1)[0]
             if stack in STACKS:
