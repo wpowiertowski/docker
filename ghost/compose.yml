@@ -34,6 +34,9 @@ services:
       tinybird__tracker__token: ${TINYBIRD_TRACKER_TOKEN:-}
     volumes:
       - ghost-content:/var/lib/ghost/content
+      # The active theme, a clone of the private ghostThemeCurious repo kept up to date by
+      # deploy/sync.py. Clone it before deploying this file, or Docker mounts an empty folder.
+      - ./theme:/var/lib/ghost/content/themes/Curious-v3.4.0:ro
     networks:
       - ghost
 
