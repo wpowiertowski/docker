@@ -3,7 +3,7 @@ services:
 
   ghost-server:
     container_name: ghost-server
-    image: ghost:6.83
+    image: ghost:6.84
     restart: always
     mem_limit: 1g
     depends_on:
@@ -206,7 +206,7 @@ services:
 
   tinybird-sync:
     container_name: tinybird-sync
-    image: ghost:6.83
+    image: ghost:6.84
     command: >
       sh -c "
         if [ -d /var/lib/ghost/current/core/server/data/tinybird ]; then
