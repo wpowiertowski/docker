@@ -13,7 +13,7 @@ services:
       - healthloom
 
   cloudflared:
-    image: cloudflare/cloudflared:2026.12.1
+    image: cloudflare/cloudflared:2026.12.2
     container_name: healthloom-cloudflared
     command: tunnel --no-autoupdate run
     security_opt:
