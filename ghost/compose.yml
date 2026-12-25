@@ -59,7 +59,7 @@ services:
 
   ghost-tunnel:
     container_name: ghost-tunnel
-    image: cloudflare/cloudflared:2026.12.1
+    image: cloudflare/cloudflared:2026.12.2
     restart: always
     mem_limit: 128m
     command: tunnel --no-autoupdate run

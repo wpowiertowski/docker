@@ -16,7 +16,7 @@ services:
       start_period: 15s
 
   cloudflared:
-    image: cloudflare/cloudflared:2026.12.1
+    image: cloudflare/cloudflared:2026.12.2
     restart: unless-stopped
     command: tunnel --config /config/config.yml run
     volumes:
