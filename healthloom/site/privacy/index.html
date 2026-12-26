@@ -147,9 +147,9 @@
           <a href="#security">How it’s protected</a> · <a href="#retention">How long it’s kept</a>
         </li>
         <li>
-          Your data moves only between services you connect: Google, Apple Health, your iCloud account, and — only if
-          you turn on an optional cloud AI and agree to it — Apple’s Private Cloud Compute, or Anthropic’s Claude with
-          your own key.
+          Your data moves only between services you connect: Google, Apple Health, your iCloud account, your Apple
+          Watch, and — only if you turn on an optional cloud AI and agree to it — Apple’s Private Cloud Compute, or
+          Anthropic’s Claude with your own key. When you view a workout’s route, Apple Maps receives the map area shown.
         </li>
       </ul>
     </section>
@@ -179,6 +179,29 @@
       rate, heart rate variability, steps and workouts) to show your daily summaries, readiness and trends in the app.
       Apple Health data stays on your device. HealthLoom does not use health data for advertising and does not store it
       in iCloud.
+    </p>
+
+    <h2 id="apple-watch">Apple Watch app</h2>
+    <p>
+      The HealthLoom app on Apple Watch records workouts, such as running, strength training, swimming and surfing.
+      While you record, it reads your heart rate, energy, distance and similar workout measurements to show them on
+      your watch, and saves them with the workout in Apple Health.
+    </p>
+    <p>
+      <strong>Location.</strong> For workouts that need location, such as running or surfing, and only if you allow
+      it, the watch uses GPS to record your route and, for some workouts, to work out your speed and distance. Location
+      is used only while a workout is being recorded. The route is saved in Apple Health with the workout. HealthLoom
+      doesn’t send it to us or to anyone else, and the AI coach never reads it. When you open a workout on your iPhone,
+      HealthLoom draws the route on a map from Apple Maps, so Apple receives the map area being shown, under Apple’s
+      privacy policy.
+    </p>
+    <p>
+      <strong>Motion.</strong> For some workouts, such as running, and only if you allow it, the watch uses its motion
+      sensors to show measurements like your cadence and how far you have climbed.
+    </p>
+    <p>
+      Your units and any workout goals you set with the coach go directly from your iPhone to your watch. You can turn
+      off location and motion access at any time in Settings and still record workouts.
     </p>
 
     <h2 id="device">On your device</h2>
@@ -229,9 +252,11 @@
     <p>
       Off-device AI is used only if you turn it on and agree to it. Before anything is sent, HealthLoom asks for your
       consent, names where the data goes, and lists the data involved. When a cloud AI is selected, your messages, the
-      profile details you’ve entered, and the Apple Health data the coach looks up to answer you (such as sleep, steps,
-      heart rate, heart rate variability and workouts) are sent to that provider only to answer your questions. You can
-      switch back to the on-device coach or withdraw your consent at any time; turns already sent can’t be recalled.
+      profile details you’ve entered, any workout goals you set with the coach, and the Apple Health data the coach
+      looks up to answer you (such as sleep, steps, heart rate, heart rate variability, and workouts with their
+      measurements, for example distance, speed or sets) are sent to that provider only to answer your questions. You
+      can switch back to the on-device coach or withdraw your consent at any time; turns already sent can’t be
+      recalled.
     </p>
     <p>
       <strong>Apple Private Cloud Compute.</strong> You can choose Apple’s larger model, run by Apple on its Private
@@ -277,7 +302,8 @@
     <p>
       Settings &gt; Disconnect &amp; wipe first revokes HealthLoom’s access to your Google account, then removes
       HealthLoom’s data from your iPhone, the data HealthLoom wrote to Apple Health, HealthLoom’s iCloud data, your
-      Google sign-in and any API keys. Deleting the app removes its on-device data. You can also revoke HealthLoom’s
+      Google sign-in and any API keys. This includes workouts recorded with the Apple Watch app, and their routes. You
+      can also delete a single workout in HealthLoom or in the Health app. Deleting the app removes its on-device data. You can also revoke HealthLoom’s
       access at any time on your Google Account’s
       <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Third-party apps &amp; services</a>
       page, and in iOS Settings &gt; Privacy &amp; Security &gt; Health.
