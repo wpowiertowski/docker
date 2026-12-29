@@ -22,7 +22,6 @@ Python scripts run from cron on the VPS. They send Pushover notifications.
 ## Other setups
 
 - `devbox` -> Ubuntu 24.04 dev container with Python 3.14, Poetry and SSH on port 2222
-- `gh-runner-coordinator` -> GitHub Actions runner coordinator that starts worker machines with Wake-on-LAN
 - `homebridge` -> Homebridge container for HomeKit integration
 - `python` -> base "hello-world" docker setup with Poetry for dependency resolution and VS Code debug capabilities
 - `schwab-trading` -> Python 3.12 dev environment for automated trading with the Charles Schwab API (schwab-py)

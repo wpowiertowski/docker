@@ -9,7 +9,6 @@ updates:
       - /healthloom
       - /lumivault
       - /ownpost
-      - /gh-runner-coordinator
     schedule:
       interval: weekly
       day: monday
