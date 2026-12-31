@@ -124,7 +124,7 @@
     <a class="brand" href="/"><img src="/icon.png" class="mark" width="28" height="28" alt="" /> HealthLoom</a>
 
     <h1>Privacy Policy</h1>
-    <p class="effective">Effective: December 26, 2026</p>
+    <p class="effective">Effective: December 31, 2026</p>
 
     <p>
       HealthLoom brings the health and fitness data your Fitbit or Pixel Watch records in Google Health into Apple
@@ -158,8 +158,11 @@
     <p>
       When you connect your Google account, HealthLoom requests read-only access to the Google Health data categories
       you enable (for example steps, heart rate, sleep, weight, workouts). It downloads that data directly from Google
-      to your iPhone. Your Google sign-in token is stored only in your iPhone’s Keychain. HealthLoom never writes to
-      your Google account and never sends Apple Health data to Google. You can use HealthLoom without connecting Google.
+      to your iPhone. Your Google sign-in token is stored only in your iPhone’s Keychain. When you connect, HealthLoom
+      also asks Google for your account’s ID and email address, to check that it is a personal Google account and to
+      recognize it the next time. It keeps only the ID, a number, in your iPhone’s Keychain. HealthLoom never writes to
+      your Google account and never sends Apple Health data to Google. You can use HealthLoom without connecting
+      Google.
     </p>
     <p>
       HealthLoom’s use of information received from the Google Health API adheres to the
@@ -177,8 +180,8 @@
     <p>
       HealthLoom writes the data it downloads into Apple Health, and reads Apple Health data (such as sleep, heart
       rate, heart rate variability, steps and workouts) to show your daily summaries, readiness and trends in the app.
-      Apple Health data stays on your device. HealthLoom does not use health data for advertising and does not store it
-      in iCloud.
+      HealthLoom keeps Apple Health data on your device, unless you turn on a cloud AI and agree to it (see <a
+      href="#coach">The AI coach</a>). It does not use health data for advertising and does not store it in iCloud.
     </p>
 
     <h2 id="apple-watch">Apple Watch app</h2>
@@ -196,8 +199,9 @@
       privacy policy.
     </p>
     <p>
-      <strong>Motion.</strong> For some workouts, such as running, and only if you allow it, the watch uses its motion
-      sensors to show measurements like your cadence and how far you have climbed.
+      <strong>Motion.</strong> For some workouts, and only if you allow it, the watch uses its motion sensors: when you
+      run, to show measurements like your cadence and how far you have climbed, and when you kite, to count and measure
+      your jumps. The results are saved with the workout in Apple Health; the raw motion data is not kept.
     </p>
     <p>
       Your units and any workout goals you set with the coach go directly from your iPhone to your watch. You can turn
@@ -207,7 +211,13 @@
     <h2 id="device">On your device</h2>
     <p>
       HealthLoom keeps some data in its own on-device storage: data types Apple Health has no place for (such as active
-      minutes), sync history, your coach conversations, and your settings.
+      minutes), sync history, your coach profile and conversations, recent readiness scores, workout goals, a list of
+      the workouts you deleted (so that they don’t come back from Google), and your settings.
+    </p>
+    <p>
+      Except for your settings, this data is left out of iCloud and computer backups. If you move to a new iPhone,
+      HealthLoom reads your health data again from Apple Health and Google, but your coach conversations and what you
+      told the coach about yourself do not move.
     </p>
 
     <h2 id="security">How your data is protected</h2>
@@ -234,9 +244,10 @@
 
     <h2 id="icloud">iCloud</h2>
     <p>
-      If you’re signed in to iCloud, HealthLoom syncs your app settings (such as which data types to sync, units and
-      coach preferences) through your private iCloud account so your devices match. No health data and no coach
-      conversations are stored in iCloud. Apple handles iCloud data under Apple’s privacy policy; we can’t access it.
+      If you’re signed in to iCloud, HealthLoom syncs a few app settings through your private iCloud account so your
+      devices match: which data types to sync, whether workouts from your watch take priority, and your morning insight
+      choices. No health data and no coach conversations are stored in iCloud. Apple handles iCloud data under Apple’s
+      privacy policy; we can’t access it.
     </p>
 
     <!--
@@ -251,19 +262,37 @@
     </p>
     <p>
       Off-device AI is used only if you turn it on and agree to it. Before anything is sent, HealthLoom asks for your
-      consent, names where the data goes, and lists the data involved. When a cloud AI is selected, your messages, the
-      profile details you’ve entered, any workout goals you set with the coach, and the Apple Health data the coach
-      looks up to answer you (such as sleep, steps, heart rate, heart rate variability, and workouts with their
-      measurements, for example distance, speed or sets) are sent to that provider only to answer your questions. You
-      can switch back to the on-device coach or withdraw your consent at any time; turns already sent can’t be
-      recalled.
+      consent, names where the data goes, and lists the data involved. When a cloud AI is selected, the following is
+      sent to that provider, only to answer your questions:
+    </p>
+    <ul>
+      <li>
+        your messages, and the coach’s instructions with any changes you made to them;
+      </li>
+      <li>
+        your coach profile: what you entered about yourself, and summaries of your recent steps, resting heart rate,
+        heart rate variability, sleep, workouts, Active Zone Minutes and active minutes;
+      </li>
+      <li>
+        the data from Apple Health and Google Health the coach looks up to answer you, such as sleep, steps, heart
+        rate, heart rate variability, and workouts with their measurements (for example distance, speed, jumps or sets)
+        and the name of the watch or app that recorded them;
+      </li>
+      <li>
+        any workout goals you set with the coach.
+      </li>
+    </ul>
+    <p>
+      You can keep single facts from the coach, and turn off all AI features, the on-device ones included, with one
+      switch. You can switch back to the on-device coach or withdraw your consent at any time; turns already sent can’t
+      be recalled.
     </p>
     <p>
       <strong>Apple Private Cloud Compute.</strong> You can choose Apple’s larger model, run by Apple on its Private
       Cloud Compute servers. It needs no key; Apple sets a daily usage limit tied to your Apple Account. Apple does not
       store your requests and does not use them for training. If you also turn on “Generate via Apple cloud” for
-      morning insights, the same kind of health summary is sent to Private Cloud Compute at most once a day to write
-      that day’s insight. Apple processes this data under Apple’s privacy policy.
+      morning insights, your coach profile and your readiness score are sent to Private Cloud Compute at most once a
+      day to write that day’s insight. Apple processes this data under Apple’s privacy policy.
     </p>
     <p>
       <strong>Anthropic’s Claude.</strong> You can choose Anthropic’s Claude by entering your own Anthropic API key.
@@ -278,8 +307,9 @@
     <p>HealthLoom keeps your data only on your own devices, and your settings in your own iCloud account.</p>
     <ul>
       <li>
-        Data from Google stays on your iPhone, in Apple Health and in HealthLoom’s own storage, until you remove it:
-        with Settings &gt; Disconnect &amp; wipe, by deleting the app, or in the Health app.
+        Data from Google stays on your iPhone until you remove it. Settings &gt; Disconnect &amp; wipe removes it from
+        Apple Health and from HealthLoom’s own storage. Deleting the app removes only HealthLoom’s own storage; what is
+        in Apple Health stays until you delete it in the Health app.
       </li>
       <li>
         Your Google sign-in is kept until you disconnect or wipe. Revoking HealthLoom’s access in your Google account
@@ -302,11 +332,19 @@
     <p>
       Settings &gt; Disconnect &amp; wipe first revokes HealthLoom’s access to your Google account, then removes
       HealthLoom’s data from your iPhone, the data HealthLoom wrote to Apple Health, HealthLoom’s iCloud data, your
-      Google sign-in and any API keys. This includes workouts recorded with the Apple Watch app, and their routes. You
-      can also delete a single workout in HealthLoom or in the Health app. Deleting the app removes its on-device data. You can also revoke HealthLoom’s
-      access at any time on your Google Account’s
-      <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Third-party apps &amp; services</a>
-      page, and in iOS Settings &gt; Privacy &amp; Security &gt; Health.
+      Google sign-in and any API keys. This includes workouts recorded with the Apple Watch app, and their routes. If
+      Google can’t be reached at that moment, HealthLoom stops using the sign-in at once and revokes it the next time
+      you open the app. You can also delete a single workout in HealthLoom or in the Health app.
+    </p>
+    <p>
+      Deleting the app removes its on-device data, but not what it wrote to Apple Health. iOS can keep the Google
+      sign-in and API keys in the Keychain after an app is deleted; HealthLoom deletes them if you install and open it
+      again. To remove everything, use Disconnect &amp; wipe before you delete the app.
+    </p>
+    <p>
+      You can also revoke HealthLoom’s access at any time on your Google Account’s <a
+      href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Third-party apps &amp;
+      services</a> page, and in iOS Settings &gt; Privacy &amp; Security &gt; Health.
     </p>
 
     <h2 id="children">Children</h2>
@@ -341,7 +379,7 @@
     </p>
 
     <footer>
-      <a href="/">HealthLoom</a><span class="sep">·</span>Privacy Policy<span class="sep">·</span>Effective December 26, 2026
+      <a href="/">HealthLoom</a><span class="sep">·</span>Privacy Policy<span class="sep">·</span>Effective December 31, 2026
     </footer>
   </main>
 </body>
