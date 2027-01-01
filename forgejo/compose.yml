@@ -15,7 +15,7 @@ services:
       - no-new-privileges:true
     labels:
       # ghost-backup stops this container while it copies ./data, so the SQLite file is consistent.
-      - "ghost-backup=stop"
+      - "docker-volume-backup.stop-during-backup=ghost-backup"
     environment:
       FORGEJO__security__INSTALL_LOCK: "true"
       FORGEJO__security__SECRET_KEY: ${FORGEJO_SECRET_KEY:?set FORGEJO_SECRET_KEY in forgejo/.env}
