@@ -93,6 +93,13 @@
         path /api/webmentions /api/webmentions/
     }
 
+    # Writing proof API (signed writing history of public posts). GET only:
+    # the widget calls it from the blog's own origin, so no CORS preflight.
+    @api_proof_get {
+        method GET
+        path /api/proof/*
+    }
+
     # Ghost webhook delivery to Posse
     @ghost_webhook {
         method POST
@@ -202,6 +209,30 @@
             # Cloudflare Tunnel terminates public HTTPS before reaching Caddy over HTTP
             header_up X-Forwarded-Proto https
             # Forward public request host as seen by Caddy
+            header_up Host {host}
+        }
+    }
+
+    handle @api_proof_get {
+        request_body {
+            max_size 1KB
+        }
+        header {
+            X-Frame-Options "DENY"
+            X-Content-Type-Options "nosniff"
+            X-XSS-Protection "1; mode=block"
+            Referrer-Policy "strict-origin-when-cross-origin"
+            Content-Security-Policy "default-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+            -Server
+        }
+        reverse_proxy ghost-posse:5000 {
+            transport http {
+                dial_timeout 5s
+                response_header_timeout 10s
+            }
+            header_up X-Real-IP {header.Cf-Connecting-Ip}
+            header_up X-Forwarded-For {header.Cf-Connecting-Ip}
+            header_up X-Forwarded-Proto https
             header_up Host {host}
         }
     }

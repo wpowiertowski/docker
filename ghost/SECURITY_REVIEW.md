@@ -3,6 +3,7 @@
 Date: 2026-02-07
 Last validated against: Caddyfile and POSSE source on 2026-02-20
 Updated 2026-11-01: added the Ghost webhook route (`/webhook/ghost`), checked against POSSE `b037cef`. Other sections were not re-validated.
+Updated 2027-01-01: added the writing proof route (`/api/proof/*`) and the `post-saved` webhook, checked against POSSE `daa1697`. Other sections were not re-validated.
 
 ## Scope
 
@@ -34,7 +35,8 @@ Caddy is default-deny with explicit route allowlisting. The following routes are
 - `POST /api/webmention/reply` (`application/json` only)
 - `OPTIONS /api/webmention/reply`
 - `GET /reply/*`
-- `POST /webhook/ghost` and `/webhook/ghost/*` (Ghost webhook delivery to POSSE: `post-updated`, `post-deleted`; HMAC-signed)
+- `GET /api/proof/*` (writing proof: history summary and signed log of public posts)
+- `POST /webhook/ghost` and `/webhook/ghost/*` (Ghost webhook delivery to POSSE: `post-updated`, `post-saved`, `post-deleted`; HMAC-signed)
 
 Global `Link: </webmention>; rel="webmention"` header is set on all responses for W3C webmention endpoint discovery.
 
@@ -103,6 +105,7 @@ Mitigations (verified against POSSE source at `b037cef`, `src/ghost/ghost.py`):
 | `/webmention` | GET, POST, OPTIONS | Reply form (GET) + W3C receiver (POST) | 4KB body limit for POST, CSP with Turnstile for GET, rate limiting, SSRF protection | Source URL fetching during async verification; receiver rate-limited per IP |
 | `/api/webmention/reply` | POST, OPTIONS | Reply submission | 16KB body cap, security headers, default-deny routing | Abuse pressure depends on POSSE anti-automation (captcha/token/rate limiting) |
 | `/reply/*` | GET | Reply resource view | CSP + body cap + traversal filter | Content rendering safety in POSSE determines XSS exposure |
+| `/api/proof/*` | GET | Writing proof: `/api/proof/<post id>` (summary for the widget) and `/api/proof/<post id>/log` (full signed history) | 1KB body limit, CSP, per-IP rate limiting, referrer validation on the summary, only published public posts served, only public keys and the latest salt published | The log is deliberately not referrer-restricted (public signed data); each request can trigger a Ghost Content API lookup, bounded by the rate limit and POSSE's live-post cache |
 | `/webhook/ghost` | POST | Ghost → POSSE post webhooks (`/webhook/ghost/*` subpaths) | HMAC-SHA256 signature, 5-minute replay window, 5MB body cap, traversal filter | Unauthenticated if the webhook secret is ever missing; large body cap allows bigger payloads before signature check |
 
 ---

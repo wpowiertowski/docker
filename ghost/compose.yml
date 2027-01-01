@@ -98,8 +98,11 @@ services:
 
   ghost-posse:
     container_name: ghost-posse
-    image: wpowiertowski/posse:v1.3.1@sha256:c7d2986a4684e32a6b2b0531ed06abdd9a1a71c06939a23a73d3a14d91f31b5d
+    image: wpowiertowski/posse:latest@sha256:f355a9abf46c6d04b78318473a9746db2070aac39280329a681f633e3136f4cb
     restart: always
+    labels:
+      # ghost-backup stops this container while it copies posse-interactions, so the SQLite file is consistent.
+      - "ghost-backup=stop"
     command: poetry run posse
     security_opt:
       - no-new-privileges:true
@@ -138,6 +141,10 @@ services:
       BACKUP_RETENTION_DAYS: "31"
       BACKUP_STOP_DURING_BACKUP_LABEL: "ghost-backup=stop"
       BACKUP_PRUNING_PREFIX: "ghost-backup-"
+      # Leave posse's writing proof signing key (and the temp file it is created from) out of the
+      # backups. The public keys are in interactions.db, so histories still verify after a restore
+      # once the old key id is listed in writing_proof.trusted_key_ids.
+      BACKUP_EXCLUDE_REGEXP: '(^|/)(writing_proof_ed25519\.pem|\.writing_proof_key\..*)$'
       DROPBOX_REFRESH_TOKEN_FILE: /run/secrets/dropbox_refresh_token
       DROPBOX_APP_KEY_FILE: /run/secrets/dropbox_app_key
       DROPBOX_APP_SECRET_FILE: /run/secrets/dropbox_app_secret
@@ -148,6 +155,8 @@ services:
       - ghost-db:/backup/ghost-db:ro
       # The Forgejo mirrors (forgejo/compose.yml); forgejo is labelled to stop while this is copied.
       - ../forgejo/data:/backup/forgejo-data:ro
+      # posse's SQLite data; ghost-posse is labelled to stop while this is copied.
+      - posse-interactions:/backup/posse-interactions:ro
       - ./backups:/archive
       - /var/run/docker.sock:/var/run/docker.sock:ro
     secrets:
